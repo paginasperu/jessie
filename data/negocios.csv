@@ -1,12 +1,12 @@
 id,nombre,piso,tienda,whatsapp,telefono_fijo,instagram,facebook,tiktok,categoria,tipo,descripcion_corta,descripcion_larga,catalogo,busqueda,logo,banner
-1,Nori,,P4–P5,51962608643,,,,,Belleza,Estudio de uñas y cuidado personal,"Servicios de uñas, masajes y tratamientos capilares.",,,,,
-2,Gazzia,,AI 6,51983156667,,,,,Belleza,Perfumería,,,,,,
-3,Grupo BRA-NARV,,AH-12,,,,,,,,,,,,,
-4,NAVA STORE,,AJ1,51918875506,,,,,,,,,,,,
-5,BUBUKI,,AH-5,51908685496,,,,,Belleza,Cuidado de la piel,,,,,,
-6,TATTO HOUSE STUDIO,,AG12,51917097633,,,,,Servicios,Estudio de tatuajes,,,,,,
-7,CAEM STORE,,AG-7,,,,,,,,,,,,,
-8,Loren detalles,,X4,,,,,,,,,,,,,
-9,Mamá ventas,,W5,,,,,,,,,,,,,
-10,TU JATO FIT,,W-7,,,,,,,,,,,,,
-11,Terapia física y rehabilitación,,T-011,,,,,,Salud,Terapia física y rehabilitación,,,,,,
+1,Nori,,P4–P5,51962608643,,,,,Belleza,Estudio de uñas y cuidado personal,"Servicios de uñas, masajes y tratamientos capilares.",,,,data/img/iniciales-1.svg,data/img/negocio-07.webp
+2,Gazzia,,AI 6,51983156667,,,,,Belleza,Perfumería,,,,,data/img/iniciales-2.svg,data/img/negocio-11.webp
+3,Grupo BRA-NARV,,AH-12,,,,,,,,,,,,data/img/iniciales-3.svg,data/img/negocio-04.webp
+4,NAVA STORE,,AJ1,51918875506,,,,,,,,,,,data/img/iniciales-4.svg,data/img/negocio-01.webp
+5,BUBUKI,,AH-5,51908685496,,,,,Belleza,Cuidado de la piel,,,,,data/img/iniciales-5.svg,data/img/negocio-07.webp
+6,TATTO HOUSE STUDIO,,AG12,51917097633,,,,,Servicios,Estudio de tatuajes,,,,,data/img/iniciales-6.svg,data/img/negocio-08.webp
+7,CAEM STORE,,AG-7,,,,,,,,,,,,data/img/iniciales-7.svg,data/img/negocio-10.webp
+8,Loren detalles,,X4,,,,,,,,,,,,data/img/iniciales-8.svg,data/img/negocio-04.webp
+9,Mamá ventas,,W5,,,,,,,,,,,,data/img/iniciales-9.svg,data/img/negocio-02.webp
+10,TU JATO FIT,,W-7,,,,,,,,,,,,data/img/iniciales-10.svg,data/img/negocio-05.webp
+11,Terapia física y rehabilitación,,T-011,,,,,,Salud,Terapia física y rehabilitación,,,,,data/img/iniciales-11.svg,data/img/negocio-07.webp

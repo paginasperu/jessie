@@ -1,4 +1,4 @@
-﻿// Verifica que los enlaces y las imágenes referenciadas existan.
+// Verifica que los enlaces y las imágenes referenciadas existan.
 
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -23,9 +23,10 @@ function readCsv(path) {
   return rows.map((values) => Object.fromEntries(headers.map((header, index) => [header, String(values[index] ?? "").trim()])));
 }
 
-function validateRows(file, rows, requiredColumns) {
+function validateRows(file, rows, requiredColumns, allowEmpty = false) {
   if (!rows.length) {
-    problems.push(`${file}: no hay filas de datos`);
+    const headers = parseRows(readFileSync(join(root, "data", file), "utf8"))[0]?.map((header) => header.replace(/^\uFEFF/, "").trim()) ?? [];
+    if (!allowEmpty || requiredColumns.some((column) => !headers.includes(column))) problems.push(`${file}: faltan datos o encabezados válidos`);
     return;
   }
 
@@ -80,8 +81,8 @@ for (const file of htmlFiles) {
 const negocios = readCsv("data/negocios.csv");
 const promos = readCsv("data/promociones.csv");
 
-validateRows("negocios.csv", negocios, ["id", "nombre", "piso", "tienda", "categoria", "tipo"]);
-validateRows("promociones.csv", promos, ["id", "negocio_id", "titulo", "vigencia_hasta", "categoria", "tipo"]);
+validateRows("negocios.csv", negocios, ["id", "nombre", "tienda"]);
+validateRows("promociones.csv", promos, ["id", "negocio_id", "titulo", "vigencia_hasta", "categoria", "tipo"], true);
 
 const locations = new Map();
 for (const negocio of negocios) {
@@ -115,7 +116,7 @@ for (const [file, rows, columns] of [
   ["data/promociones.csv", promos, ["banner"]],
 ]) {
   for (const column of columns) {
-    if (!rows.length || !(column in rows[0])) {
+    if (rows.length ? !(column in rows[0]) : !parseRows(readFileSync(join(root, file), "utf8"))[0]?.includes(column)) {
       problems.push(`${file}: no encuentro la columna ${column}`);
       continue;
     }

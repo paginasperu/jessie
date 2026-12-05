@@ -41,17 +41,18 @@ function businessCard(profile) {
     profile.unit ? `Local ${profile.unit}` : "",
   ].filter(Boolean).join(" · ");
   const contact = primaryContact(profile);
-  const cover = `<span class="d1-cover">
-    <img class="d1-banner" src="${escapeHtml(profile.banner)}" alt="" width="600" height="300" loading="lazy" decoding="async">
-    <span class="d1-cat">${escapeHtml(profile.category)}</span>
-    <img class="d1-logo" src="${escapeHtml(profile.logo)}" alt="" width="56" height="56" loading="lazy" decoding="async">
-  </span>`;
+  const cover = profile.banner || profile.logo ? `<span class="d1-cover">
+    ${profile.banner ? `<img class="d1-banner" src="${escapeHtml(profile.banner)}" alt="" width="600" height="300" loading="lazy" decoding="async">` : ""}
+    ${profile.category ? `<span class="d1-cat">${escapeHtml(profile.category)}</span>` : ""}
+    ${profile.logo ? `<img class="d1-logo" src="${escapeHtml(profile.logo)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : ""}
+  </span>` : "";
 
   return `<article class="d1-card">
     <button type="button" class="d1-hit" data-detail="${profile.id}">
       ${cover}
       <span class="d1-body">
         <span class="d1-name">${escapeHtml(profile.name)}</span>
+        ${!cover && profile.category && !profile.short ? `<span class="d1-desc">${escapeHtml(profile.category)}</span>` : ""}
         <span class="d1-desc">${escapeHtml(profile.short)}</span>
         <span class="d1-meta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
@@ -143,10 +144,10 @@ function businessDetail(profile, backPromoId) {
 
   return `
     ${backPromoId ? `<button type="button" class="d1-back" data-back-promo="${escapeHtml(backPromoId)}">← Volver a la promoción</button>` : ""}
-    <div class="d1-modal-cover">
-      <img src="${escapeHtml(profile.banner)}" alt="" width="600" height="300">
-      <img class="d1-modal-logo" src="${escapeHtml(profile.logo)}" alt="" width="64" height="64">
-    </div>
+    ${profile.banner || profile.logo ? `<div class="d1-modal-cover">
+      ${profile.banner ? `<img src="${escapeHtml(profile.banner)}" alt="" width="600" height="300">` : ""}
+      ${profile.logo ? `<img class="d1-modal-logo" src="${escapeHtml(profile.logo)}" alt="" width="64" height="64">` : ""}
+    </div>` : ""}
     <div class="d1-modal-body p-5 sm:p-7 space-y-5">
       <div>
         <div class="d1-tags">
@@ -552,6 +553,8 @@ function renderBusinesses() {
   const resultNoun = results.length === 1 ? "negocio" : "negocios";
   const resultFound = results.length === 1 ? "encontrado" : "encontrados";
   ui.count.textContent = `${results.length} ${resultNoun}${hasCriteria ? ` ${resultFound}` : ""}`;
+  ui.empty.querySelector("h3").textContent = "No se encontraron resultados";
+  ui.empty.querySelector("button").hidden = false;
   ui.empty.querySelector("p").textContent = "Prueba con otra palabra, categoría o piso.";
   ui.empty.classList.toggle("hidden", results.length > 0);
 }
@@ -570,7 +573,10 @@ function renderPromos() {
   const resultNoun = results.length === 1 ? "promoción" : "promociones";
   const resultFound = results.length === 1 ? "encontrada" : "encontradas";
   ui.count.textContent = `${results.length} ${resultNoun}${hasCriteria ? ` ${resultFound}` : ""}`;
-  ui.empty.querySelector("p").textContent = "Prueba con otra palabra, categoría o filtro.";
+  const noPromos = state.promos.length === 0;
+  ui.empty.querySelector("h3").textContent = noPromos ? "Próximamente" : "No se encontraron resultados";
+  ui.empty.querySelector("button").hidden = noPromos;
+  ui.empty.querySelector("p").textContent = noPromos ? "Aquí aparecerán las promociones de los negocios." : "Prueba con otra palabra, categoría o filtro.";
   ui.empty.classList.toggle("hidden", results.length > 0);
 }
 

@@ -901,6 +901,7 @@ function handlePopState() {
   }
   const category = params.get("cat");
   if (category && categoriesForCurrentView().includes(category)) state.category = category;
+  const type = params.get("tipo");
   state.promoTipo = viewFromUrl === "promos" ? promoTypeFromSlug(type) : "Todos";
   const price = params.get("precio");
   state.promoPrecio = viewFromUrl === "promos" && state.promoTipo === "Descuento" && priceBands.some((band) => band.value === price) ? price : "Todos";

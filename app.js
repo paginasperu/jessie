@@ -36,6 +36,9 @@ function formatPhone(value) {
 }
 
 function businessCard(profile) {
+  const words = (text) => normalize(text).replace(/[^\a-z0-9]+/g, " ").trim();
+  const type = words(profile.type);
+  const showType = type && !(` ${words(profile.name)} `.includes(` ${type} `));
   const location = [
     profile.floor ? `Piso ${profile.floor}` : "",
     profile.unit ? `Local ${profile.unit}` : "",
@@ -52,7 +55,7 @@ function businessCard(profile) {
       ${cover}
       <span class="d1-body">
         <span class="d1-name">${escapeHtml(profile.name)}</span>
-        ${!cover && profile.category && !profile.short ? `<span class="d1-desc">${escapeHtml(profile.category)}</span>` : ""}
+        ${showType ? `<span class="d1-desc">${escapeHtml(profile.type)}</span>` : ""}
         <span class="d1-desc">${escapeHtml(profile.short)}</span>
         <span class="d1-meta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
@@ -135,6 +138,7 @@ function businessDetail(profile, backPromoId) {
     { label: "Instagram", url: profile.instagram },
     { label: "Facebook", url: profile.facebook },
     { label: "TikTok", url: profile.tiktok },
+    { label: "Sitio web", url: profile.website },
   ].filter((social) => social.url);
   const catalog = listValues(profile.catalog);
   const location = [

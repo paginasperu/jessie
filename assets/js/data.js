@@ -74,6 +74,7 @@ function decorateProfile(row) {
     instagram: safeSocialUrl(row.instagram),
     facebook: safeSocialUrl(row.facebook),
     tiktok: safeSocialUrl(row.tiktok),
+    website: safeSocialUrl(row.web),
     promos: [],
   };
 }

@@ -12,7 +12,7 @@
             const safari = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
             const supported = ios ? safari : /Chrome|Chromium|Edg\//.test(navigator.userAgent);
             let dismissed = false;
-            try { dismissed = Number(localStorage.getItem('jessie.install.dismissedUntil')) > Date.now(); } catch {}
+            try { dismissed = Number(localStorage.getItem('jessie.install.snoozedUntil')) > Date.now(); } catch {}
             if (supported && !dismissed && !matchMedia('(display-mode: standalone)').matches && navigator.standalone !== true) {
                 document.documentElement.classList.add('install-promotion');
             }
@@ -219,7 +219,7 @@
             <p>© 2026 · Este directorio web no tiene relación alguna con la Centro Comercial Jessie y no usa su marca. Es un desarrollo independiente y gratuito de <a href="https://oficial.pe/">OFICIAL</a> para mejorar la publicidad de negocios locales.</p>
         </div>
     </footer>
-    <link id="directoryModule" data-install-src="assets/js/install.js?v=4271eb292a33" rel="modulepreload" href="assets/js/directory.js?v=a24807e80b11">
+    <link id="directoryModule" data-install-src="assets/js/install.js?v=1e4b3c1971c5" rel="modulepreload" href="assets/js/directory.js?v=a24807e80b11">
     <script>
 /* DIRECTORY_BOOT_START */
 // Fuente insertada en el HTML por tools/build.mjs: no requiere otra descarga.

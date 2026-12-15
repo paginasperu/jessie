@@ -3,6 +3,7 @@
   "short_name": "Jessie",
   "description": "Directorio independiente de negocios y promociones",
   "start_url": "./",
+  "related_applications": [{"platform":"webapp","url":"https://jessie.oficial.pe/manifest.webmanifest"}],
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5f7",

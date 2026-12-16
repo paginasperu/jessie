@@ -1,7 +1,7 @@
 {
   "name": "Jessie",
   "short_name": "Jessie",
-  "description": "Directorio independiente de negocios y promociones",
+  "description": "Directorio de promociones y negocios de Jessie.",
   "start_url": "./",
   "related_applications": [{"platform":"webapp","url":"https://jessie.oficial.pe/manifest.webmanifest"}],
   "scope": "./",
